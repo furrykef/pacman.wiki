@@ -2,4 +2,4 @@ For general information on technical information in Pac-Man, see [The Pac-Man Do
 
 ## Programming
 * [[Distances squared]]
-* [[A race condition]]
+* [[Scrolling]]
