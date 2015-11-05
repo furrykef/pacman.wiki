@@ -21,4 +21,4 @@ But if both the horizontal distance and vertical distance are within range, we'l
             .byte   I*I
     .endrepeat
 
-This will generate entries from 0*0 to 8*8. Piece of cake!
+This will generate entries from 0\*0 to 8\*8. Piece of cake!
