@@ -12,9 +12,9 @@ Clyde's "chase mode" AI is he targets Pac-Man's location, just as Blinky does, b
 
 Or not! Instead of calculating the distance, it's easier to calculate its square. It's the same formula except you just leave out the square root calculation. Instead of asking if distance <= 8, we ask if distance<sup>2</sup> <= 64.
 
-But what if Clyde is, say, 20 tiles away? The square of 20 is 400, much too big to fit in an 8-bit integer. Well, we know if the horizontal distance or vertical distance is greater than 8, we know the total distance will also be greater than 8, so we don't actually have to worry about it! If either one is greater than 8, we can safely assume Clyde should chase after Pac-Man without having to finish the distance calculation.
+But what if Clyde is, say, 20 tiles away? The square of 20 is 400, much too big to fit in an 8-bit integer. Well, we know if the horizontal distance or vertical distance is greater than 8, the total distance will also be greater than 8, so we don't actually have to worry about it! If either one is greater than 8, we can safely assume Clyde should chase after Pac-Man without having to finish the distance calculation.
 
-But if both the horizontal distance and vertical distance are within range, we'll need to calculate the square. The 6502 has no multiplication operator, so what do we do? The simplest way is to just use a lookup table. In fact, we can have the assembler generate the table for us:
+But if both the horizontal distance and vertical distance are within range, we'll need to calculate the square. The 6502 has no multiplication instruction, so what do we do? The simplest way is to just use a lookup table. In fact, we can have the assembler generate the table for us:
 
     SquareTbl:
     .repeat 9, I
