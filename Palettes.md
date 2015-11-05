@@ -1,0 +1,12 @@
+As you're probably aware, the NES has four background palettes and four sprite palettes.
+
+One of the more interesting technical design choices in NES development is choosing which colors to allocate to which objects. For Pac-Man in particular, Namco's NES port of Pac-Man used a certain palette scheme for the ghosts (using two colors per ghost), Tengen's port of Ms. Pac-Man used another, and I used neither. All involve different compromises.
+
+I noticed that, in the arcade version of Pac-Man, all the ghosts have blue pupils. Keeping the blue pupils on all four ghosts means using all four sprite palettes, one per ghost, where each palette consists of the ghost's body color, white, and blue. Since all the colors are used up already, this means Pac-Man has to share a color with a ghost, with Clyde being the obvious choice. I just chose a shade of orange that would look good for both Clyde and Pac-Man.
+
+Sometimes the ghosts get frightened and turn blue. Well, blue and white already appear in every sprite palette, so it's a simple matter of just drawing a ghost using those colors. What about when the ghosts flash? For that we just use Blinky's palette to draw a white ghost with red eyes and a red mouth.
+
+You'll notice there are no colors left for handling fruit. I decided to use background tiles instead of sprites to represent fruit. Not only does that give me more colors, it also means that fruit won't get in the way of the NES's 8 sprites per scanline limitation. This trick wouldn't work for Ms. Pac-Man, where the fruit bounces across the maze. For that game I would probably use fewer colors per ghost, perhaps by giving them black eyes like Tengen's port did.
+
+## Color cycling
+The energizers in the original game blinked off and on. There were several different ways I could handle this. One way would be to simply draw blanks over the energizers, then draw the energizers again a few frames later. Another way would be to use the MMC3's bankswitching feature to switch to a bank that had blank energizers. (This trick is how background objects are animated in Super Mario Bros. 2 and 3.) I decided to go with a color cycling method, where the energizer uses a palette entry that changes color.
