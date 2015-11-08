@@ -5,3 +5,4 @@ For general information on technical information in Pac-Man, see [The Pac-Man Do
 * [[Moving Pac-Man]]
 * [[Ghost AI]]
 * [[Scrolling]]
+* [[Rendering sprites]]
