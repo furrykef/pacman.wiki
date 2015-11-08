@@ -1,0 +1,10 @@
+## Priority cycling
+The NES is only capable of displaying 8 sprites per scanline. These sprites must be 8 pixels wide, so our 16x16 sprites must be drawn using two hardware sprites. Thus, when Pac-Man and all four ghosts are in the same horizontal lane, there will be ten sprites on the line. If nothing is done about it, one of the characters will simply disappear!
+
+The usual solution is to cycle the sprites' priority by changing their position in OAM. This will cause the offending sprites to blink until there are no longer 8 hardware sprites on a line. I chose to keep Pac-Man first in OAM and cycle the priorities of only the ghosts, so only the ghosts will blink.
+
+I decided I wanted to cycle priorities only when necessary. Otherwise, two overlapping ghosts will fight for priority and the overlapping portion will shimmer. Many games simply ignore this issue, but I wanted to do better. There is a flag in PPUSTATUS that is supposed to be set to 1 when there are more than 8 sprites on a line, but [http://wiki.nesdev.com/w/index.php/PPU_sprite_evaluation#Sprite_overflow_bug it is buggy]. If you read the description of the bug carefully, though, you'll notice that the bug will not cause a false positive if the ninth sprite on the line comes immediately after the eighth in OAM. (Since the Y coordinate of the tenth sprite, which is the right half of Clyde, is the same as that of the ninth sprite, we don't have to worry about the tenth sprite.)
+
+Of course, this is a very specific scenario. It happens to be useful for us, but can't be generalized to many other games. If we added another sprite, the bug might manifest often enough to make the flag useless. What then? Well, you could instead put the Y coordinate of each sprite you put in OAM into a list, and if the current sprite shares a scanline with 8 sprites in the list, set a flag to cycle the priorities on the next frame.
+
+Or you could just cycle sprites all the time and live with the priority fights.
